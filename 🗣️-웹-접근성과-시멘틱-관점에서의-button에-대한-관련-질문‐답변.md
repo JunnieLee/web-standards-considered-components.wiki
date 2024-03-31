@@ -53,3 +53,46 @@
     
 **<참고자료>**
 - https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled
+
+---
+
+### 👋🏻 아이콘으로 된 링크나 버튼을 만들 때 alt 나 aria-label을 달아줘야 하는 이유는 뭔가요?
+
+1. 웹 접근성을 향상시키기 위해서입니다. 이러한 속성을 추가함으로써 시각적으로 표현된 콘텐츠를 스크린 리더(Screen Reader)나 다른 보조 기술을 사용하는 사용자들이 이해할 수 있도록 도와줍니다. 
+2. 또한 SEO에도 이점을 가집니다. alt 속성등을 사용하면 이미지나 아이콘의 대체 텍스트를 제공할 수 있습니다. 이는 검색 엔진이 해당 이미지를 이해하고 콘텐츠를 적절히 색인화 하는 데에 도움이 됩니다.
+
+
+🔆 **aria-label이란?**
+
+화면에 현재 요소가 무엇인지 설명할 **텍스트가 없을 경우**에 `img`의 `alt`, `input` 태그와 함께하는 `label` 속성처럼 **요소가 무엇인지 설명**해 주는 속성입니다.
+
+```html
+// (예제)
+<button 
+  className='Header__button-darkmode' 
+  onClick={onChangeDarkMode} 
+  aria-label='다크모드 전환'>
+  <SUN_24 />
+</button>
+```
+
+🔆 **aria-hidden 이란?**
+
+단순히 렌더링 목적, 즉 장식용으로만 이모티콘을 사용하고 싶은데 스크린 리더기에 읽힌다면 오히려 접근성이 떨어지고 콘텐츠 본래 내용도 파악하기 매우 어려워질 것입니다. 이럴때 aria-hidden을 통해 **보조기술 사용자에게 아이콘 정보를 숨김으로써 콘텐츠 탐색을 용이하게 할 수 있습니다.**
+
+```html
+ <span
+  className='Emoji'
+  role='img'
+  aria-label={props.label ? props.label : ''}
+  aria-hidden={props.label ? 'false' : 'true'}>
+      {props.symbol}
+ </span>
+```
+
+🔆 **alt 속성이란?**
+
+<img> 태그의 alt 속성은 이미지를 보여줄 수 없을 때 해당 이미지를 대체할 텍스트를 명시합니다. 이러한 alt 속성은 사용자가 느린 네트워크 환경이나 src 속성값의 오류, 시각 장애인용 스크린 리더의 사용 등 어떤 이유로든 사용자가 이미지를 볼 수 없을 때 이미지 대신 제공할 대체 정보를 제공합니다.
+```html
+<img src="/examples/images/monalisa.png" alt="모나리자">
+```
