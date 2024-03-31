@@ -35,6 +35,7 @@
 
 - button 의 디폴트 타입은 'submit'입니다. 따라서 button 태그에 타입 속성을 생략하면 기본적으로 submit으로 작동합니다.
     - Form 밖에서 ‘submit’은 아무 의미가 없으므로(전송할 폼이 없으므로) type이 submit인 button은 클릭해도 아무 변화가 일어나지 않습니다.
+    - ⭐ <U>이 속성을 사용하면 js 없이고 form submit 처리가 가능하므로 SSR의 hydration 작업이 이루어지기 전이라도 사용자가 폼과 관련된 인터렉션을 수행할 수 있습니다! (ex. 로그인)<U>
 - button 태그의 onClick을 이용해 클릭 이벤트를 발생시키고 싶다면 button의 타입이 ‘button’ 이어야 합니다. ‘button’은 순수하게 UI 요소인 버튼이 됩니다.
 
 **<유의할 점>**
